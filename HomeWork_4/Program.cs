@@ -1,6 +1,21 @@
 using System.Net;
 using System.Text;
 
+var listener = new HttpListener();
+listener.Prefixes.Add("http://localhost:5000/");
+listener.Start();
+Console.WriteLine("Server at http://localhost:5000/");
+
+var staticHandler = new StaticFilesHandler("static");
+var notFound = new NotFoundHandler();
+staticHandler.SetNext(notFound);
+
+while (true)
+{
+    var context = await listener.GetContextAsync();
+    await staticHandler.Handle(context);
+}
+
 public abstract class Handler
 {
     protected Handler? next;
@@ -52,19 +67,4 @@ public class NotFoundHandler : Handler
         await context.Response.OutputStream.WriteAsync(buffer);
         context.Response.Close();
     }
-}
-
-var listener = new HttpListener();
-listener.Prefixes.Add("http://localhost:5000/");
-listener.Start();
-Console.WriteLine("Server at http://localhost:5000/");
-
-var staticHandler = new StaticFilesHandler("static");
-var notFound = new NotFoundHandler();
-staticHandler.SetNext(notFound);
-
-while (true)
-{
-    var context = await listener.GetContextAsync();
-    await staticHandler.Handle(context);
 }

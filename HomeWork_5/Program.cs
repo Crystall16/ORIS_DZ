@@ -3,42 +3,6 @@ using System.Reflection;
 using System.Text;
 using System.Text.Json;
 
-[AttributeUsage(AttributeTargets.Class)]
-public class HttpControllerAttribute : Attribute
-{
-    public string Route { get; }
-    public HttpControllerAttribute(string route) => Route = route;
-}
-
-[AttributeUsage(AttributeTargets.Method)]
-public class HttpGetAttribute : Attribute
-{
-    public string Route { get; }
-    public HttpGetAttribute(string route = "") => Route = route;
-}
-
-[AttributeUsage(AttributeTargets.Method)]
-public class HttpPostAttribute : Attribute
-{
-    public string Route { get; }
-    public HttpPostAttribute(string route = "") => Route = route;
-}
-
-[HttpController("api")]
-public class TestController
-{
-    [HttpGet("hello")]
-    public string Hello(string name = "World") => $"Hello, {name}!";
-
-    [HttpPost("email")]
-    public string SendEmail(string to, string message)
-    {
-        // Primitive email simulation
-        Console.WriteLine($"Sending email to {to}: {message}");
-        return "Email sent (simulated)";
-    }
-}
-
 var listener = new HttpListener();
 listener.Prefixes.Add("http://localhost:5000/");
 listener.Start();
@@ -72,13 +36,13 @@ while (true)
             {
                 var instance = Activator.CreateInstance(ctrlType)!;
                 var query = context.Request.QueryString;
-                var args = m.GetParameters().Select(p => 
+                var arguments = m.GetParameters().Select(p => 
                 {
                     var val = query[p.Name!];
                     return val ?? (p.HasDefaultValue ? p.DefaultValue : null);
                 }).ToArray();
 
-                var result = m.Invoke(instance, args);
+                var result = m.Invoke(instance, arguments);
                 var json = JsonSerializer.Serialize(result);
                 var buffer = Encoding.UTF8.GetBytes(json);
                 context.Response.ContentType = "application/json";
@@ -96,5 +60,41 @@ while (true)
     {
         context.Response.StatusCode = 404;
         context.Response.Close();
+    }
+}
+
+[AttributeUsage(AttributeTargets.Class)]
+public class HttpControllerAttribute : Attribute
+{
+    public string Route { get; }
+    public HttpControllerAttribute(string route) => Route = route;
+}
+
+[AttributeUsage(AttributeTargets.Method)]
+public class HttpGetAttribute : Attribute
+{
+    public string Route { get; }
+    public HttpGetAttribute(string route = "") => Route = route;
+}
+
+[AttributeUsage(AttributeTargets.Method)]
+public class HttpPostAttribute : Attribute
+{
+    public string Route { get; }
+    public HttpPostAttribute(string route = "") => Route = route;
+}
+
+[HttpController("api")]
+public class TestController
+{
+    [HttpGet("hello")]
+    public string Hello(string name = "World") => $"Hello, {name}!";
+
+    [HttpPost("email")]
+    public string SendEmail(string to, string message)
+    {
+        // Primitive email simulation
+        Console.WriteLine($"Sending email to {to}: {message}");
+        return "Email sent (simulated)";
     }
 }
