@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>MiniHttpServer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>MiniHttpServer</h1>
+    <p>Вход: <code>student</code> / <code>test123</code></p>
+    <button onclick="send('POST', '/auth/login', 'login=student&password=test123')">Войти</button>
+    <button onclick="send('GET', '/user/profile')">Профиль (защищён)</button>
+    <button onclick="send('POST', '/auth/logout')">Выйти</button>
+    <pre id="result"></pre>
+    <script>
+        async function send(method, url, body) {
+            const response = await fetch(url, {
+                method,
+                body,
+                headers: body ? { 'Content-Type': 'application/x-www-form-urlencoded' } : {}
+            });
+            document.getElementById('result').textContent =
+                response.status + ' ' + await response.text();
+        }
+    </script>
+</body>
+</html>

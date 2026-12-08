@@ -1,0 +1,12 @@
+body {
+    font-family: sans-serif;
+    margin: 40px;
+}
+
+button {
+    margin-right: 8px;
+}
+
+pre {
+    margin-top: 20px;
+}
