@@ -1,3 +1,4 @@
+using Microsoft.Data.Sqlite;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Tests;
@@ -11,6 +12,7 @@ public class OrmTests
     [TestInitialize]
     public void Init()
     {
+        SqliteConnection.ClearAllPools();
         if (File.Exists(dbPath)) File.Delete(dbPath);
         orm = new MiniOrm(dbPath);
     }
