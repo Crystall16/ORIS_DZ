@@ -1,0 +1,19 @@
+# сборка
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+.vs/
+.idea/
+.vscode/
+TestResults/
+*.binlog
+# Android / MAUI
+*.apk
+*.aab
+*.keystore
+# ОС
+.DS_Store
+Thumbs.db

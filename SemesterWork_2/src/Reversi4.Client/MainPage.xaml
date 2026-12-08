@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Reversi4.Client.MainPage"
+             BackgroundColor="#EEF3EF">
+
+    <!-- На странице две панели; показывается одна из них -->
+    <Grid>
+
+        <!-- Панель 1: подключение к серверу -->
+        <VerticalStackLayout x:Name="ConnectPanel" Spacing="8" WidthRequest="320" VerticalOptions="Center">
+            <Label Text="Reversi4" FontSize="32" HorizontalOptions="Center" />
+            <Label Text="Реверси на четверых по сети" HorizontalOptions="Center" />
+            <Entry x:Name="NicknameEntry" Placeholder="Никнейм" MaxLength="20" />
+            <Entry x:Name="EmailEntry" Placeholder="Почта" Keyboard="Email" />
+            <Entry x:Name="HostEntry" Text="127.0.0.1" Placeholder="Адрес сервера" />
+            <Entry x:Name="PortEntry" Text="8888" Placeholder="Порт" Keyboard="Numeric" />
+            <Button x:Name="ConnectButton" Text="Войти в игру" Clicked="OnConnectClicked" />
+            <Label x:Name="ErrorLabel" TextColor="Red" />
+        </VerticalStackLayout>
+
+        <!-- Панель 2: игра. Слева доска, справа список игроков -->
+        <Grid x:Name="GamePanel" IsVisible="False" Padding="16" ColumnSpacing="16" ColumnDefinitions="*,260">
+            <Grid x:Name="BoardGrid" Grid.Column="0" HorizontalOptions="Center" VerticalOptions="Center"
+                  WidthRequest="480" HeightRequest="480" BackgroundColor="#1B4D30" RowSpacing="1" ColumnSpacing="1" />
+
+            <VerticalStackLayout Grid.Column="1" Spacing="10">
+                <Label x:Name="StatusLabel" FontSize="18" />
+                <Label Text="Игроки" FontSize="16" TextColor="Gray" />
+                <VerticalStackLayout x:Name="PlayersLayout" Spacing="8" />
+            </VerticalStackLayout>
+        </Grid>
+
+    </Grid>
+</ContentPage>
