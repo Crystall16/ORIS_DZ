@@ -9,7 +9,6 @@
 - HomeWork_7 — HttpListener. Практика 6. Выделение Framework в библиотеку классов. Разработка собственного HTML-шаблонизатора, условия и циклы.
 - HomeWork_8 — HttpListener. Практика 7. Модульное тестирование MSTest. Покрытие HTTP-фреймворка и HTML-шаблонизатора тестами.
 - HomeWork_9 — HttpListener. Практика 8. ADO.NET. Разработка собственной мини-ORM: универсальные INSERT, UPDATE, DELETE и модульные тесты.
-
 - HomeWork_10 — HttpListener. Практика 10. Управление состоянием: HTTP Cookie, пользовательские сеансы (IUserSessionService, UserSessionService), вход и выход (AuthController), атрибут [Authorize] и проверка в ControllersHandler. Решение MiniHttpServer: Framework, HtmlTemplating, ORM и модульные тесты MSTest (сеансы, [Authorize], полный сценарий входа и выхода, шаблонизатор, ORM).
 - HomeWork_11 — DotAndGame. Практика 11. TCP-сокеты: консольный TCP-чат (сервер и клиент по Metanit) и перенос клиента в .NET MAUI (TcpChatClient, ввод имени, список сообщений в CollectionView).
 - HomeWork_12 — DotAndGame. Практика 12. Игровое поле в .NET MAUI (GraphicsView), JSON-протокол поверх TCP, синхронизация списка игроков и точек между клиентами, цвета игроков, GameState и модульные тесты MSTest.
